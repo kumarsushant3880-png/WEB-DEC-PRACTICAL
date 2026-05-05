@@ -1,53 +1,34 @@
 import { useState } from "react";
 
 function App() {
-    // This state stores heart status.
-    // false means white heart, true means red heart.
-    const [isLiked, setIsLiked] = useState(false);
-
-    // This state stores API data.
+    const [like, setLike] = useState(false);
     const [users, setUsers] = useState([]);
 
-    // This state stores loading message.
-    const [loading, setLoading] = useState(false);
-
-    function handleLike() {
-        setIsLiked(!isLiked);
+    function likeButton() {
+        setLike(!like);
     }
 
-    function fetchUsers() {
-        setLoading(true);
-
+    function fetchData() {
         fetch("https://jsonplaceholder.typicode.com/users")
             .then((response) => response.json())
-            .then((data) => {
-                setUsers(data);
-                setLoading(false);
-            });
+            .then((data) => setUsers(data));
     }
 
     return (
         <div className="container">
-            <h1>Web Development Practical</h1>
-
-            <h2>Question 1: Like Button</h2>
-
-            <button className="heart-button" onClick={handleLike}>
-                {isLiked ? "\u2764\uFE0F" : "\u{1F90D}"}
+            <h2>Like Button</h2>
+            <button className={`like-button ${like ? "liked" : ""}`} onClick={likeButton}>
+                {like ? "❤️ Liked" : "♡ Like"}
             </button>
 
-            <h2>Question 2: Fetch Data from API</h2>
+            <h2>Fetch Data</h2>
+            <button onClick={fetchData}>Get Data</button>
 
-            <button onClick={fetchUsers}>Fetch Data</button>
-
-            {loading && <p>Loading data...</p>}
-
-            {users.map((user) => (
-                <p key={user.id}>
-                    <b>Name:</b> {user.name} <br />
-                    <b>Email:</b> {user.email}
-                </p>
-            ))}
+            <ul>
+                {users.map((user) => (
+                    <li key={user.id}>{user.name}</li>
+                ))}
+            </ul>
         </div>
     );
 }

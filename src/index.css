@@ -1,29 +1,31 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 30px;
-    background-color: white;
+    padding: 20px;
 }
 
 .container {
-    max-width: 700px;
-    margin: auto;
+    width: 500px;
+    margin: 0 auto;
 }
 
 button {
-    padding: 10px 18px;
-    font-size: 18px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+}
+
+.like-button {
+    background-color: white;
+    border: 1px solid #e11d48;
+    color: #e11d48;
     cursor: pointer;
-    margin-bottom: 20px;
 }
 
-.heart-button {
-    font-size: 40px;
-    background: none;
-    border: 1px solid #ccc;
+.like-button.liked {
+    background-color: #e11d48;
+    color: white;
 }
 
-p {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
+li {
+    margin: 5px 0;
 }
